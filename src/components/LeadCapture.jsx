@@ -33,11 +33,11 @@ export default function LeadCapture({ onSubmit, submitted }) {
       <section className="lead-capture">
         <div className="container">
           <div className="confirmation-card">
-            <div className="confirmation-icon">✓</div>
+            <div className="confirmation-icon">OK</div>
             <h3>You're all set!</h3>
             <p>
-              Thanks! Your information has been received. Martin from Astin Mortgage will follow up
-              with you.
+              Thanks. Your information has been received, and Martin from Astin Mortgage will follow
+              up with your next-step conversation.
             </p>
           </div>
         </div>
@@ -49,11 +49,18 @@ export default function LeadCapture({ onSubmit, submitted }) {
     <section className="lead-capture">
       <div className="container">
         <div className="lead-card">
-          <h2>Get Your Free Buyer Strategy Call</h2>
+          <p className="section-kicker">Next move</p>
+          <h2>Turn the score into a buying plan.</h2>
           <p className="lead-subtext">
-            No obligation. Just a quick conversation about where you stand and what your next step
-            could be.
+            No obligation. We will use your score to talk through what to fix, what to verify, and
+            whether a lender review makes sense now.
           </p>
+
+          <div className="call-preview" aria-label="Strategy call topics">
+            <span>Payment comfort</span>
+            <span>Cash to close</span>
+            <span>Timeline</span>
+          </div>
 
           <form onSubmit={handleSubmit} noValidate>
             <div className={`form-field${errors.name ? ' form-field--error' : ''}`}>
@@ -96,7 +103,8 @@ export default function LeadCapture({ onSubmit, submitted }) {
             </div>
 
             <button className="btn btn-primary btn-large btn-full" type="submit">
-              Request My Free Buyer Strategy Call
+              <span>Request My Strategy Call</span>
+              <span aria-hidden="true" className="btn-icon">-&gt;</span>
             </button>
           </form>
 

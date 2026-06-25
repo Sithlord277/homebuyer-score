@@ -15,9 +15,9 @@ const QUESTIONS = [
     label: 'What is your estimated credit score range?',
     options: [
       { label: '760+', points: 20 },
-      { label: '700–759', points: 18 },
-      { label: '640–699', points: 14 },
-      { label: '580–639', points: 8 },
+      { label: '700-759', points: 18 },
+      { label: '640-699', points: 14 },
+      { label: '580-639', points: 8 },
       { label: 'Under 580', points: 2 },
       { label: 'Not sure', points: 6 },
     ],
@@ -27,9 +27,9 @@ const QUESTIONS = [
     label: 'How much do you have saved for down payment and closing costs?',
     options: [
       { label: '$20,000+', points: 20 },
-      { label: '$10,000–$19,999', points: 16 },
-      { label: '$5,000–$9,999', points: 12 },
-      { label: '$1,000–$4,999', points: 6 },
+      { label: '$10,000-$19,999', points: 16 },
+      { label: '$5,000-$9,999', points: 12 },
+      { label: '$1,000-$4,999', points: 6 },
       { label: 'Less than $1,000', points: 2 },
       { label: 'Not sure', points: 5 },
     ],
@@ -51,9 +51,9 @@ const QUESTIONS = [
     label: 'What is your approximate monthly household income?',
     options: [
       { label: '$10,000+', points: 20 },
-      { label: '$7,500–$9,999', points: 17 },
-      { label: '$5,000–$7,499', points: 14 },
-      { label: '$3,000–$4,999', points: 8 },
+      { label: '$7,500-$9,999', points: 17 },
+      { label: '$5,000-$7,499', points: 14 },
+      { label: '$3,000-$4,999', points: 8 },
       { label: 'Under $3,000', points: 3 },
       { label: 'Not sure', points: 6 },
     ],
@@ -63,8 +63,8 @@ const QUESTIONS = [
     label: 'What is your approximate monthly debt payment total?',
     options: [
       { label: 'Under $500', points: 15 },
-      { label: '$500–$999', points: 12 },
-      { label: '$1,000–$1,999', points: 8 },
+      { label: '$500-$999', points: 12 },
+      { label: '$1,000-$1,999', points: 8 },
       { label: '$2,000+', points: 3 },
       { label: 'Not sure', points: 6 },
     ],
@@ -75,15 +75,14 @@ const QUESTIONS = [
     options: [
       { label: 'Immediately / already looking', points: 10 },
       { label: 'Within 90 days', points: 10 },
-      { label: '3–6 months', points: 8 },
-      { label: '6–12 months', points: 5 },
+      { label: '3-6 months', points: 8 },
+      { label: '6-12 months', points: 5 },
       { label: 'More than 12 months', points: 3 },
       { label: 'Not sure', points: 4 },
     ],
   },
 ];
 
-// answers[q.id] = selected option label (string)
 export default function Questionnaire({ onComplete }) {
   const [answers, setAnswers] = useState({});
   const [attempted, setAttempted] = useState(false);
@@ -104,7 +103,7 @@ export default function Questionnaire({ onComplete }) {
       }
       return;
     }
-    // Sum points by looking up the selected label in each question's options
+
     const total = QUESTIONS.reduce((sum, q) => {
       const selected = q.options.find((opt) => opt.label === answers[q.id]);
       return sum + (selected ? selected.points : 0);
@@ -116,14 +115,20 @@ export default function Questionnaire({ onComplete }) {
     <section className="questionnaire">
       <div className="container">
         <div className="section-header">
-          <h2>Your Homebuyer Readiness Quiz</h2>
-          <p>Answer all 7 questions below, then click <strong>Get My Score</strong>.</p>
+          <p className="section-kicker">Readiness Checkpoint</p>
+          <h2>Your seven signals</h2>
+          <p>Answer each checkpoint and we will map your buying lane.</p>
         </div>
 
-        <div className="progress-bar-wrap">
-          <div className="progress-bar" style={{ width: `${(answeredCount / QUESTIONS.length) * 100}%` }} />
+        <div className="progress-card" aria-label={`${answeredCount} of ${QUESTIONS.length} questions answered`}>
+          <div className="progress-copy">
+            <span>Quiz momentum</span>
+            <strong>{answeredCount}/{QUESTIONS.length}</strong>
+          </div>
+          <div className="progress-bar-wrap">
+            <div className="progress-bar" style={{ width: `${(answeredCount / QUESTIONS.length) * 100}%` }} />
+          </div>
         </div>
-        <span className="progress-label">{answeredCount} of {QUESTIONS.length} answered</span>
 
         <div className="questions-list">
           {QUESTIONS.map((q, idx) => {
@@ -134,7 +139,7 @@ export default function Questionnaire({ onComplete }) {
                 id={`q-${q.id}`}
                 className={`question-card${isUnanswered ? ' question-card--error' : ''}`}
               >
-                <p className="question-number">Question {idx + 1} of {QUESTIONS.length}</p>
+                <p className="question-number">Checkpoint {idx + 1} of {QUESTIONS.length}</p>
                 <p className="question-label">{q.label}</p>
                 <div className="options-grid">
                   {q.options.map((opt) => (
@@ -144,6 +149,7 @@ export default function Questionnaire({ onComplete }) {
                       onClick={() => handleSelect(q.id, opt.label)}
                       type="button"
                     >
+                      <span className="option-dot" aria-hidden="true" />
                       {opt.label}
                     </button>
                   ))}
@@ -158,7 +164,8 @@ export default function Questionnaire({ onComplete }) {
 
         <div className="submit-wrap">
           <button className="btn btn-primary btn-large" onClick={handleSubmit} type="button">
-            Get My Score
+            <span>Get My Score</span>
+            <span aria-hidden="true" className="btn-icon">-&gt;</span>
           </button>
           {attempted && !allAnswered && (
             <p className="submit-error">Please answer all questions above before submitting.</p>
